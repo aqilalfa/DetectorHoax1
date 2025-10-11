@@ -3,11 +3,13 @@
 Claim Complexity Analyzer - Analyzes claim complexity and provides investigation recommendations
 """
 
-import re
 import math
-from typing import Dict, List, Any, Tuple
+import re
 from datetime import datetime
+from typing import Any, Dict, List, Tuple
+
 import numpy as np
+
 
 class ClaimComplexityAnalyzer:
     """

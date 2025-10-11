@@ -3,10 +3,11 @@
 Multi-Agent Workflow Orchestration using LangGraph
 """
 
-from typing import Dict, Any
 from datetime import datetime
+from typing import Any, Dict
+
 try:
-    from langgraph.graph import StateGraph, END
+    from langgraph.graph import END, StateGraph
     from langgraph.prebuilt import ToolExecutor
     LANGGRAPH_AVAILABLE = True
 except ImportError:
@@ -16,9 +17,9 @@ except ImportError:
     END = None
     ToolExecutor = None
 
-from graph.state import FactCheckState
 from agents.enhanced_project_manager import EnhancedProjectManagerAgent
 from agents.enhanced_research_agent import EnhancedResearchAgent
+from graph.state import FactCheckState
 
 # Memory system integration
 try:
@@ -30,6 +31,7 @@ except ImportError:
     print("⚠️ Memory system not available")
 from agents.enhanced_credibility_analyst import EnhancedCredibilityAnalyst
 from agents.enhanced_report_writer import EnhancedReportWriter
+
 
 class FactCheckWorkflow:
     """
@@ -610,9 +612,10 @@ class FactCheckWorkflow:
         """
         Run synchronous investigation with memory integration and investigation mode
         """
-        from graph.state import FactCheckState
         from datetime import datetime
-        
+
+        from graph.state import FactCheckState
+
         # Check for similar claims if memory is enabled
         similar_claims = []
         if self.enable_memory and self.memory_system:
@@ -668,7 +671,7 @@ class FactCheckWorkflow:
         
         # Import VerificationResult at the beginning for verdict mapping
         from graph.state import VerificationResult
-        
+
         # Extract and set final confidence and verdict from report results
         final_confidence = result.get("final_confidence", 0)
         final_verdict = result.get("final_verdict", "TIDAK_DAPAT_DIVERIFIKASI") 

@@ -3,15 +3,17 @@
 Enhanced Credibility Analyst v2.0 - Advanced bias detection and source credibility analysis
 """
 
-from typing import Dict, Any, List, Tuple, Optional
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-from datetime import datetime, timedelta
-import re
-import os
-from urllib.parse import urlparse
 import json
+import os
+import re
 import statistics
+from datetime import datetime, timedelta
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
+
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+
 
 class EnhancedCredibilityAnalyst:
     """

@@ -3,13 +3,15 @@
 Credibility Analyst - Fact-Checking Editor with expertise in source evaluation
 """
 
-from typing import Dict, Any, List, Tuple
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-from datetime import datetime
-import re
 import os
+import re
+from datetime import datetime
+from typing import Any, Dict, List, Tuple
 from urllib.parse import urlparse
+
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+
 
 class CredibilityAnalyst:
     """

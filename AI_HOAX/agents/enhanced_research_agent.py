@@ -3,20 +3,22 @@
 Enhanced Research Agent v2.0 - Advanced data collection with multiple source providers
 """
 
-from typing import Dict, Any, List, Optional, Tuple
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_community.tools.tavily_search import TavilySearchResults
-from tools.custom_tools import get_all_tools
-from datetime import datetime
-import os
-import requests
-from urllib.parse import urlparse, urljoin
-import wikipedia
-import time
 import json
+import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urljoin, urlparse
+
+import requests
+import wikipedia
+from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+from tools.custom_tools import get_all_tools
+
 
 class EnhancedResearchAgent:
     """

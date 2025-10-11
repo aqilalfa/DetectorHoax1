@@ -3,12 +3,13 @@
 Project Manager Agent - Editor-in-Chief of fact-checking newsroom
 """
 
-from typing import Dict, Any, List, Optional
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-import os
 import json
+import os
 import re
+from typing import Any, Dict, List, Optional
+
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
 
 # Enhanced with Complexity Analyzer
 try:
