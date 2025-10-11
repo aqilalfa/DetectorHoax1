@@ -1,10 +1,12 @@
-import os
 import json
+import os
+import sqlite3
 import uuid
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Any
-import sqlite3
+from typing import Any, Dict, List, Optional
+
 import numpy as np
+
 
 class MemorySystem:
     """
@@ -122,6 +124,7 @@ class MemorySystem:
         """Initialize ChromaDB for vector storage"""
         try:
             import chromadb
+
             # Initialize ChromaDB client
             self.chroma_client = chromadb.PersistentClient(
                 path=os.path.join(self.memory_dir, "chroma_db")

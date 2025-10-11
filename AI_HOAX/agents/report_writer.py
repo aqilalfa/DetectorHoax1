@@ -3,12 +3,14 @@
 Report Writer - Article Writer specializing in clear, accessible fact-checking reports for Indonesian audiences
 """
 
-from typing import Dict, Any, List, Optional
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-import os
 import json
+import os
 import re
+from typing import Any, Dict, List, Optional
+
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+
 
 class ReportWriter:  # ← Make sure this is the correct class name
     """

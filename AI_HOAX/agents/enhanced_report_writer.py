@@ -3,13 +3,15 @@
 Enhanced Report Writer v2.0 - Advanced comprehensive reporting with multi-perspective synthesis
 """
 
-from typing import Dict, Any, List, Optional, Tuple
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-from datetime import datetime
 import json
 import os
 import statistics
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
+
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+
 
 class EnhancedReportWriter:
     """
@@ -526,7 +528,7 @@ class EnhancedReportWriter:
         """Enhanced JSON parsing for report response"""
         try:
             import re
-            
+
             # Clean the response
             cleaned_content = response_content.strip()
             

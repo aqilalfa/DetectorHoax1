@@ -26,20 +26,20 @@ except ImportError:
     os.environ['TOKENIZERS_PARALLELISM'] = 'false'
     os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
 
+import time
+from datetime import datetime
+from typing import Any, Dict, List
+
 import streamlit as st
 from dotenv import load_dotenv
-from datetime import datetime
-import time
-from typing import Dict, Any
-
+from graph.state import FactCheckState, VerificationResult
 # Import sistem multi-agent
 from graph.workflow import FactCheckWorkflow
-from graph.state import FactCheckState, VerificationResult
-from typing import List
 
 # Import analytics system
 try:
-    from analytics.advanced_analytics import AdvancedAnalytics, create_advanced_analytics_dashboard
+    from analytics.advanced_analytics import (
+        AdvancedAnalytics, create_advanced_analytics_dashboard)
     ANALYTICS_AVAILABLE = True
 except ImportError:
     ANALYTICS_AVAILABLE = False
@@ -97,8 +97,9 @@ st.markdown("""
 def check_api_keys():
     """Cek ketersediaan API keys"""
     import os  # Explicit import to prevent NameError
+
     from dotenv import load_dotenv
-    
+
     # Ensure environment variables are loaded
     load_dotenv()
     
